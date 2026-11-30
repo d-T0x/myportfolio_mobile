@@ -2,6 +2,8 @@
 #### *mobile app built on Flutter as part of CS assignment*
  
 I'll update this repo periodically, that's all :D
+
+[![CI](https://github.com/d-T0x/myportfolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/d-T0x/myportfolio_mobile/actions/workflows/main.yaml)
 <br><br>
 
 ## **Assignment 7 - Deadline: Monday, 16 Sep 2026**
@@ -127,5 +129,39 @@ Kita tidak bisa mengandalkan hot reload sepenuhnya ketika terdapat perubahan kod
 1. https://api.flutter.dev/flutter/material/Scaffold-class.html
 2. https://api.flutter.dev/flutter/widgets/Navigator-class.html
 3. https://docs.flutter.dev/cookbook/forms/validation
+
+<br><br>
+
+## **Assignment 9 - Deadline: Monday, 30 Sep 2026**
+> ### Pertanyaan Reflektif Tugas 9
+1. Jawaban saya pecah menjadi beberapa poin:
+    1. Menggunakan `@JsonSerializable(fieldRename: FieldRename.snake)` untuk menyesuikan case menjasi snake_case melalui `build_runner`, menghilangkan resiko terjadinya typo saat konversi casing apabila menggunakan `Map<String, dynamic>` (terlebih error typo pada penggunaan `Map<String, dynamic>` muncul saat runtime yang akan sangat menghambat development)	
+    2. Menggunakan `@JsonKey(includeToJson: false)` pada id memastikan bahwa id yang dikirim ke server tidak mengandung informasi apa-apa karena client-side tidak memiliki wewenang untuk men-set id. 
+    3. Salah satu bug yang terjadi apabila poin nomor 2 tidak diterapkan adalah adanya tumpang tindih id yang dibuat oleh server dan dikirim oleh client, mengakibatkan overwrite id dan mengacaukan sistem identifikasi item pada database untuk operasi-operasi ke depannya.
+
+2. Jawaban saya pecah menjadi beberapa poin:
+    1. Future yang diteruskan ke FutureBuilder harus diinisialisasi di dalam initState() alih-alih langsung di dalam build() diakibatkan oleh perilaku dasar masing-masing method initState() dan build(). Method initState() dijalankan sekali saja hanya saat suatu State object masuk ke widget tree, sedangkan method build() dijalankan berulang-ulang setiap widget di-rebuild. Kesalahan implementasi menyebabkan hilangnya kondisi suatu State setiap kali widget di-rebuild (implementasi build()) berujung ke implementasi yang tidak diharapkan dari fitur tersebut.
+    2. ApiClient sebaiknya melempar ApiException daripada mengembalikan null pada respons HTTP non-2xx karena penggunaan respons HTTP status code error 4XX dan lain-lainnya memberikan data yang lebih informatif dibandingkan sekadar error karena null: 403 berarti error forbidden access, 404 berarti error page not found, dan lain-lain.
+
+3. myportofolio_mobile menggunakan TokenAuthentication untuk menghandle autentikasi berbasis non-web. Mobile app menggunakan token credentials eksplisit, seperti penggunaan Authorization header, untuk berkomunikasi dengan server mengenai autentikasi. SessionAuthentication pada backend Django tetap harus aktif karena backend tersebut mengatur autentikasi pada sisi server-side dan browser-based session, apabila tidak aktif maka sistem autnetikasi utama server tidak berjalan. 
+
+4. Jawaban saya pecah menjadi beberapa poin:
+    1. `build` menggunakan reusable Dart/Flutter CI workflow template (very_good_workflows) yang menjalankan pengecekan standar seperti static analysis, linting, dan formatting. Di sisi lain, `build_apk` mengkompilasi kode menjadi apk android untuk memastikan bahwa aplikasi dapat dibuild dengan aman untuk Android.
+    2. `*.g.dart` tidak masuk ke push git tetapi dalam eksekusi CI terdapat command yang membangun ulang file² tersebut melalui dart run `build_runner build --delete-conflicting-outputs`. Pemisahan ini memastikan repo git tetap clean dari file² hasil generate.
+
+
+> ### Features
+1. Experiences integration with web server.
+
+> ### AI Use
+1. #### Tools
+    1. Gemini auto 
+2. #### Prompt Strategy
+    1. Prompted when I can't find online resources and when in need of confirmation.
+3. #### Prompting Log
+    1. https://share.gemini.google/wPGXdgyoBgaI
+
+> ### Learning Sources
+1. Tutorial 10 PBP
 
 <br><br>
